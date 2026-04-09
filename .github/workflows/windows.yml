@@ -1,0 +1,26 @@
+name: 2-Hour-Windows-Server-Task
+
+# Isse aap manual "Run" button daba kar server start kar sakte hain
+on: [workflow_dispatch]
+
+jobs:
+  run-windows:
+    runs-on: windows-latest # Yeh Microsoft ka virtual Windows server hai
+    
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Running Windows Task
+        shell: powershell
+        run: |
+          Write-Host "Server Start Ho Gaya Hai!"
+          # Yahan aap apni coding ya script commands likh sakte hain
+          # Example: System ki information check karna
+          Get-ComputerInfo | Select-Object OsName, OsArchitecture
+          
+          # Agar aapko server ko 2 ghante tak ON rakhna hai kisi task ke liye:
+          Write-Host "Task is running for 2 hours..."
+          Start-Sleep -Seconds 7200 
+          
+          Write-Host "2 Ghante poore ho gaye, ab server band ho raha hai."
