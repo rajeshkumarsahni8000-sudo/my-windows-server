@@ -1,26 +1,24 @@
-name: 2-Hour-Windows-Server-Task
+name: Run Python on Windows Server
 
-# Isse aap manual "Run" button daba kar server start kar sakte hain
 on: [workflow_dispatch]
 
 jobs:
-  run-windows:
-    runs-on: windows-latest # Yeh Microsoft ka virtual Windows server hai
-    
+  build:
+    runs-on: windows-latest
+
     steps:
-      - name: Checkout repository code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Running Windows Task
-        shell: powershell
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10' # Aap version badal sakte hain
+
+      - name: Install Dependencies (Optional)
         run: |
-          Write-Host "Server Start Ho Gaya Hai!"
-          # Yahan aap apni coding ya script commands likh sakte hain
-          # Example: System ki information check karna
-          Get-ComputerInfo | Select-Object OsName, OsArchitecture
-          
-          # Agar aapko server ko 2 ghante tak ON rakhna hai kisi task ke liye:
-          Write-Host "Task is running for 2 hours..."
-          Start-Sleep -Seconds 7200 
-          
-          Write-Host "2 Ghante poore ho gaye, ab server band ho raha hai."
+          pip install requests # Agar aapko koi library chahiye toh yahan likhein
+
+      - name: Run Python Script
+        run: |
+          python myscript.py
